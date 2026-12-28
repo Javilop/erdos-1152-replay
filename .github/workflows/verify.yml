@@ -1,0 +1,31 @@
+name: Reproduce the existing proof of Erdos problem 1152
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Audit the Lean certificates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - name: Check out verification files
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Verify the inventory
+        run: sha256sum --strict -c SHA256SUMS
+      - name: Install pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst
+          echo "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Rebuild, audit and replay Lean proofs
+        run: python3 -uIB verify.py

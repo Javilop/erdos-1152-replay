@@ -1,0 +1,10 @@
+Erdős #1152 verification materials
+Copyright 2026 Javi Lopez
+
+The statement in Review1152.lean is from the Formal Conjectures project,
+Copyright 2026 The Formal Conjectures Authors, Apache License 2.0.
+The namespace, declaration name and assignment were changed for comparison.
+
+The verification script retrieves the separate proof by Miles Wiesenthal
+and the catalogue statement from their public repositories at the exact
+revisions in verify.py. Those files retain their original attribution.
